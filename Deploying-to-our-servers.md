@@ -7,6 +7,8 @@ We're making heavy use of [Fabric][fab] and [Puppet][] to automate deployment. D
 
 Note that we're using Puppet 0.25, because that's what comes with Ubuntu 10.04. It's old, you'll find a lot of newer recipes and examples out on the web won't run unmodified on it.
 
+**Important note - as the deploy pushes new tags to our main github repo you need to have push/pull admin access. This is administered through a github team.**
+
 ## Prequisites
 
 * A machine set up for local development
