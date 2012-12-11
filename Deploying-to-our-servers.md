@@ -39,21 +39,19 @@ As an added safe guard you can also only deploy to each server from their equiva
 If you're not deploying to the default server (you can change the default on line 21 of `fabfile.py`) then you need to specify which set of hosts to use:
 
 ```
-TO=production fab puppet.setup
-TO=production fab puppet.apply
-TO=production fab deploy.cold
+TO=production fab deploy
 ```
 
 If your sudoer's username on the box you're deploying too doesn't match your local username:
 
 ```
-fab -u remote_username puppet.setup
+fab -u remote_username deploy
 ```
 
 If you need to do both the above mods:
 
 ```
-TO=production fab -u remote_username puppet.setup
+TO=production fab -u remote_username deploy
 ```
 
 Provided there are no bugs in the puppet recipes, running `fab puppet.apply` should only do something if there's a change to apply - it's safe to run multiple times, and even if there are no new changes.
