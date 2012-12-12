@@ -11,10 +11,27 @@ Note that we're using Puppet 0.25, because that's what comes with Ubuntu 10.04. 
 
 ## Prequisites
 
-* A machine set up for local development
-* A user with `sudo` access on a Ubuntu 10.04 box with `openssh-server` installed and running. No other pre-puppet dependencies.
-* The machine you want to deploy to listed in the hosts dict in `fabfile.py`
-* The SSH pubkey of any developers who should have deploy access contained in `puppet/files/deploy_keys` (this will become the `.ssh/authorized_keys` file for the server user the app runs as.
+* A machine set up for local development,
+* be able to connect to the Mozilla-MPT VPN,
+* sudo access to the dev/stage/production VMs,
+* your public key in the .ssh/authorized_keys on each server they wish to deploy to,
+* a member of the webmaker-deploy-team github team and
+* the remote for each of development/staging/master branches to be pointing to this (mozilla) repo (see below):
+
+````bash
+[remote "mozilla"]
+    url = git@github.com:mozilla/make.mozilla.org.git
+
+[branch "master"]
+    remote = mozilla
+    merge = refs/heads/master
+[branch "staging"]
+    remote = mozilla
+    merge = refs/heads/staging
+[branch "development"]
+    remote = mozilla
+    merge = refs/heads/development
+```
 
 ## Regular deployment
 
