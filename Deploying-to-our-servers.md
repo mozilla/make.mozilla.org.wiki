@@ -11,7 +11,8 @@ Note that we're using Puppet 0.25, because that's what comes with Ubuntu 10.04. 
 
 ## Prequisites
 
-* A machine set up for local development,
+* A machine [set up for local development](https://github.com/mozilla/make.mozilla.org/blob/master/README.md) or at minimum the code checked out (remember the --recursive),
+* dev dependencies installed (run pip install --recursive requirements/dev.txt from inside the make.mozilla.org repo after [creating a virtual env](http://iamzed.com/2009/05/07/a-primer-on-virtualenv/))
 * be able to connect to the Mozilla-MPT VPN,
 * sudo access to the dev/stage/production VMs,
 * your public key in the .ssh/authorized_keys on each server they wish to deploy to,
